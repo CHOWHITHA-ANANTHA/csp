@@ -1,0 +1,1650 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AgriLink - Connecting Farmers & Customers Directly</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --primary-green: #2d5016;
+            --secondary-green: #4a7c59;
+            --accent-green: #6b9080;
+            --light-green: #a4c3a2;
+            --cream: #f6f4f0;
+            --warm-white: #fefefe;
+            --earth-brown: #8b4513;
+            --golden-yellow: #f4a261;
+            --text-dark: #2c3e50;
+            --text-light: #6c757d;
+            --shadow: 0 4px 20px rgba(0,0,0,0.08);
+            --shadow-hover: 0 8px 30px rgba(0,0,0,0.12);
+            --border-radius: 12px;
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            line-height: 1.6;
+            color: var(--text-dark);
+            background-color: var(--warm-white);
+        }
+
+        /* Navigation */
+        .navbar {
+            background: var(--warm-white);
+            padding: 1rem 0;
+            box-shadow: var(--shadow);
+            position: fixed;
+            top: 0;
+            width: 100%;
+            z-index: 1000;
+            display: none; /* Hidden until login */
+        }
+
+        .nav-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 2rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: var(--primary-green);
+            text-decoration: none;
+        }
+
+        .nav-links {
+            display: flex;
+            list-style: none;
+            gap: 2rem;
+            align-items: center;
+        }
+
+        .nav-links a {
+            text-decoration: none;
+            color: var(--text-dark);
+            font-weight: 500;
+            transition: color 0.3s ease;
+            position: relative;
+            cursor: pointer;
+        }
+
+        .nav-links a:hover {
+            color: var(--secondary-green);
+        }
+
+        .user-info {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+        }
+
+        .basket-icon {
+            position: relative;
+            cursor: pointer;
+            font-size: 1.2rem;
+            color: var(--primary-green);
+        }
+
+        .basket-count {
+            position: absolute;
+            top: -8px;
+            right: -8px;
+            background: var(--golden-yellow);
+            color: var(--warm-white);
+            border-radius: 50%;
+            width: 20px;
+            height: 20px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 0.75rem;
+            font-weight: bold;
+        }
+
+        .logout-btn {
+            background: var(--secondary-green);
+            color: var(--warm-white);
+            border: none;
+            padding: 0.5rem 1rem;
+            border-radius: var(--border-radius);
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .logout-btn:hover {
+            background: var(--primary-green);
+        }
+
+        /* Login Page */
+        .login-container {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: linear-gradient(135deg, var(--cream) 0%, var(--light-green) 100%);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .login-container::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><circle cx="25" cy="25" r="2" fill="%234a7c59" opacity="0.1"/><circle cx="75" cy="75" r="3" fill="%236b9080" opacity="0.1"/></svg>');
+            animation: float 20s infinite linear;
+        }
+
+        @keyframes float {
+            0% { transform: translateX(-100px) translateY(-100px) rotate(0deg); }
+            100% { transform: translateX(100px) translateY(100px) rotate(360deg); }
+        }
+
+        .login-box {
+            background: var(--warm-white);
+            padding: 3rem;
+            border-radius: var(--border-radius);
+            box-shadow: var(--shadow-hover);
+            width: 100%;
+            max-width: 450px;
+            position: relative;
+            z-index: 1;
+        }
+
+        .login-header {
+            text-align: center;
+            margin-bottom: 2rem;
+        }
+
+        .login-logo {
+            font-size: 3rem;
+            color: var(--secondary-green);
+            margin-bottom: 1rem;
+        }
+
+        .login-title {
+            font-size: 2rem;
+            font-weight: 700;
+            color: var(--primary-green);
+            margin-bottom: 0.5rem;
+        }
+
+        .login-subtitle {
+            color: var(--text-light);
+            font-size: 1rem;
+        }
+
+        .form-group {
+            margin-bottom: 1.5rem;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 0.5rem;
+            font-weight: 600;
+            color: var(--primary-green);
+        }
+
+        .form-group input,
+        .form-group select {
+            width: 100%;
+            padding: 1rem;
+            border: 2px solid var(--accent-green);
+            border-radius: var(--border-radius);
+            font-size: 1rem;
+            outline: none;
+            transition: border-color 0.3s ease;
+            font-family: inherit;
+        }
+
+        .form-group input:focus,
+        .form-group select:focus {
+            border-color: var(--secondary-green);
+        }
+
+        .btn {
+            padding: 1rem 2rem;
+            border: none;
+            border-radius: var(--border-radius);
+            font-size: 1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            text-decoration: none;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 0.5rem;
+        }
+
+        .btn-primary {
+            background: var(--secondary-green);
+            color: var(--warm-white);
+            width: 100%;
+        }
+
+        .btn-primary:hover {
+            background: var(--primary-green);
+            transform: translateY(-2px);
+            box-shadow: var(--shadow-hover);
+        }
+
+        .btn-secondary {
+            background: var(--warm-white);
+            color: var(--secondary-green);
+            border: 2px solid var(--secondary-green);
+        }
+
+        .btn-secondary:hover {
+            background: var(--secondary-green);
+            color: var(--warm-white);
+        }
+
+        .register-link {
+            text-align: center;
+            margin-top: 1.5rem;
+            color: var(--text-light);
+        }
+
+        .register-link a {
+            color: var(--secondary-green);
+            text-decoration: none;
+            font-weight: 600;
+        }
+
+        .register-link a:hover {
+            color: var(--primary-green);
+        }
+
+        /* Main Content */
+        .main-content {
+            margin-top: 80px;
+            display: none;
+        }
+
+        /* Page Sections */
+        .page-section {
+            display: none;
+            animation: fadeIn 0.5s ease-in;
+            padding: 2rem;
+        }
+
+        .page-section.active {
+            display: block;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 1rem;
+        }
+
+        .section-title {
+            text-align: center;
+            font-size: 2.5rem;
+            font-weight: 700;
+            color: var(--primary-green);
+            margin-bottom: 2rem;
+        }
+
+        /* Marketplace */
+        .marketplace-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 2rem;
+            flex-wrap: wrap;
+            gap: 1rem;
+        }
+
+        .search-bar {
+            flex: 1;
+            max-width: 400px;
+            position: relative;
+        }
+
+        .search-bar input {
+            width: 100%;
+            padding: 1rem 1rem 1rem 3rem;
+            border: 2px solid var(--accent-green);
+            border-radius: var(--border-radius);
+            font-size: 1rem;
+            outline: none;
+            transition: border-color 0.3s ease;
+        }
+
+        .search-bar input:focus {
+            border-color: var(--secondary-green);
+        }
+
+        .search-bar i {
+            position: absolute;
+            left: 1rem;
+            top: 50%;
+            transform: translateY(-50%);
+            color: var(--text-light);
+        }
+
+        .product-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+            gap: 2rem;
+        }
+
+        .product-card {
+            background: var(--warm-white);
+            border-radius: var(--border-radius);
+            box-shadow: var(--shadow);
+            overflow: hidden;
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+
+        .product-card:hover {
+            transform: translateY(-5px);
+            box-shadow: var(--shadow-hover);
+        }
+
+        .product-image {
+            width: 100%;
+            height: 200px;
+            background: linear-gradient(45deg, var(--cream), var(--light-green));
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 3rem;
+            color: var(--secondary-green);
+        }
+
+        .product-info {
+            padding: 1.5rem;
+        }
+
+        .product-name {
+            font-size: 1.2rem;
+            font-weight: 600;
+            color: var(--primary-green);
+            margin-bottom: 0.5rem;
+        }
+
+        .product-price {
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: var(--golden-yellow);
+            margin-bottom: 0.5rem;
+        }
+
+        .product-location {
+            color: var(--text-light);
+            font-size: 0.9rem;
+            margin-bottom: 1rem;
+        }
+
+        .farmer-info {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            margin-bottom: 1rem;
+            font-size: 0.9rem;
+            color: var(--text-light);
+        }
+
+        .trust-badge {
+            background: var(--secondary-green);
+            color: var(--warm-white);
+            padding: 0.2rem 0.5rem;
+            border-radius: 20px;
+            font-size: 0.8rem;
+            margin-left: auto;
+        }
+
+        /* Form Container */
+        .form-container {
+            max-width: 600px;
+            margin: 0 auto;
+            background: var(--warm-white);
+            border-radius: var(--border-radius);
+            box-shadow: var(--shadow);
+            padding: 2rem;
+        }
+
+        .form-group textarea {
+            width: 100%;
+            padding: 1rem;
+            border: 2px solid var(--accent-green);
+            border-radius: var(--border-radius);
+            font-size: 1rem;
+            outline: none;
+            transition: border-color 0.3s ease;
+            font-family: inherit;
+            resize: vertical;
+            min-height: 120px;
+        }
+
+        .form-group textarea:focus {
+            border-color: var(--secondary-green);
+        }
+
+        /* Profile Dashboard */
+        .dashboard-header {
+            background: linear-gradient(135deg, var(--secondary-green), var(--accent-green));
+            color: var(--warm-white);
+            padding: 2rem;
+            border-radius: var(--border-radius);
+            margin-bottom: 2rem;
+            text-align: center;
+        }
+
+        .profile-avatar {
+            width: 100px;
+            height: 100px;
+            background: var(--warm-white);
+            color: var(--secondary-green);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 3rem;
+            margin: 0 auto 1rem;
+        }
+
+        .dashboard-tabs {
+            display: flex;
+            gap: 1rem;
+            margin-bottom: 2rem;
+            border-bottom: 2px solid var(--cream);
+            flex-wrap: wrap;
+        }
+
+        .tab-btn {
+            background: none;
+            border: none;
+            padding: 1rem 2rem;
+            font-size: 1rem;
+            font-weight: 500;
+            color: var(--text-light);
+            cursor: pointer;
+            border-bottom: 3px solid transparent;
+            transition: all 0.3s ease;
+        }
+
+        .tab-btn.active,
+        .tab-btn:hover {
+            color: var(--secondary-green);
+            border-bottom-color: var(--secondary-green);
+        }
+
+        .tab-content {
+            display: none;
+        }
+
+        .tab-content.active {
+            display: block;
+            animation: fadeIn 0.3s ease;
+        }
+
+        /* Community Page */
+        .community-list {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 2rem;
+            margin-bottom: 2rem;
+        }
+
+        .community-card {
+            background: var(--warm-white);
+            padding: 2rem;
+            border-radius: var(--border-radius);
+            box-shadow: var(--shadow);
+            text-align: center;
+        }
+
+        .community-icon {
+            width: 80px;
+            height: 80px;
+            background: var(--secondary-green);
+            color: var(--warm-white);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 2rem;
+            margin: 0 auto 1rem;
+        }
+
+        .community-members {
+            display: grid;
+            gap: 1rem;
+            margin-top: 2rem;
+        }
+
+        .member-card {
+            background: var(--cream);
+            padding: 1rem;
+            border-radius: var(--border-radius);
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+        }
+
+        .member-avatar {
+            width: 50px;
+            height: 50px;
+            background: var(--secondary-green);
+            color: var(--warm-white);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.2rem;
+        }
+
+        /* Basket */
+        .basket-summary {
+            background: var(--cream);
+            padding: 2rem;
+            border-radius: var(--border-radius);
+            margin-top: 2rem;
+        }
+
+        /* Modal */
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0,0,0,0.5);
+            z-index: 2000;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .modal.active {
+            display: flex;
+        }
+
+        .modal-content {
+            background: var(--warm-white);
+            padding: 2rem;
+            border-radius: var(--border-radius);
+            max-width: 500px;
+            width: 90%;
+            text-align: center;
+            position: relative;
+        }
+
+        .modal-close {
+            position: absolute;
+            top: 1rem;
+            right: 1rem;
+            background: none;
+            border: none;
+            font-size: 1.5rem;
+            color: var(--text-light);
+            cursor: pointer;
+        }
+
+        .success-icon {
+            width: 80px;
+            height: 80px;
+            background: var(--secondary-green);
+            color: var(--warm-white);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 2rem;
+            margin: 0 auto 1rem;
+        }
+
+        /* Responsive Design */
+        @media (max-width: 768px) {
+            .login-box {
+                padding: 2rem;
+                margin: 1rem;
+            }
+
+            .nav-links {
+                flex-direction: column;
+                gap: 1rem;
+            }
+
+            .marketplace-header {
+                flex-direction: column;
+                align-items: stretch;
+            }
+
+            .search-bar {
+                max-width: none;
+            }
+
+            .dashboard-tabs {
+                flex-direction: column;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Login Page -->
+    <div id="login" class="login-container">
+        <div class="login-box">
+            <div class="login-header">
+                <div class="login-logo">
+                    <i class="fas fa-seedling"></i>
+                </div>
+                <h1 class="login-title">AgriLink</h1>
+                <p class="login-subtitle">Connecting Farmers & Customers Directly</p>
+            </div>
+            
+            <form onsubmit="handleLogin(event)">
+                <div class="form-group">
+                    <label for="user-id">User ID</label>
+                    <input type="text" id="user-id" placeholder="Enter your user ID" required>
+                </div>
+                
+                <div class="form-group">
+                    <label for="password">Password</label>
+                    <input type="password" id="password" placeholder="Enter your password" required>
+                </div>
+                
+                <div class="form-group">
+                    <label for="community-number">Community Number</label>
+                    <input type="number" id="community-number" placeholder="Enter community number (e.g., 1001)" required>
+                </div>
+                
+                <button type="submit" class="btn btn-primary">
+                    <i class="fas fa-sign-in-alt"></i>
+                    Login to AgriLink
+                </button>
+            </form>
+            
+            <div class="register-link">
+                <p>Don't have an account? <a href="#" onclick="showRegistration()">Register here</a></p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Navigation -->
+    <nav class="navbar">
+        <div class="nav-container">
+            <a href="#" class="logo">
+                <i class="fas fa-seedling"></i>
+                AgriLink
+            </a>
+            <ul class="nav-links">
+                <li><a onclick="showPage('home')">Home</a></li>
+                <li><a onclick="showPage('marketplace')">Marketplace</a></li>
+                <li><a onclick="showPage('sell')">Sell</a></li>
+                <li><a onclick="showPage('request')">Request</a></li>
+                <li><a onclick="showPage('community')">Community</a></li>
+                <li><a onclick="showPage('profile')">Profile</a></li>
+                <li>
+                    <div class="basket-icon" onclick="showPage('basket')">
+                        <i class="fas fa-shopping-basket"></i>
+                        <span id="basket-count" class="basket-count">0</span>
+                    </div>
+                </li>
+                <li class="user-info">
+                    <span id="user-name">User</span>
+                    <button class="logout-btn" onclick="logout()">
+                        <i class="fas fa-sign-out-alt"></i>
+                        Logout
+                    </button>
+                </li>
+            </ul>
+        </div>
+    </nav>
+
+    <!-- Main Content -->
+    <main class="main-content">
+        <!-- Home Page -->
+        <section id="home" class="page-section active">
+            <div class="container">
+                <div style="text-align: center; padding: 4rem 0;">
+                    <h1 style="font-size: 3rem; color: var(--primary-green); margin-bottom: 1rem;">Welcome to AgriLink</h1>
+                    <p style="font-size: 1.2rem; color: var(--text-light); margin-bottom: 2rem;">Fresh produce from farm to table. Fair prices for farmers. Affordable food for customers.</p>
+                    <div style="display: flex; gap: 1rem; justify-content: center; flex-wrap: wrap;">
+                        <button class="btn btn-primary" onclick="showPage('marketplace')">
+                            <i class="fas fa-shopping-basket"></i>
+                            Browse Marketplace
+                        </button>
+                        <button class="btn btn-secondary" onclick="showPage('sell')">
+                            <i class="fas fa-tractor"></i>
+                            Sell Your Crops
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Marketplace Page -->
+        <section id="marketplace" class="page-section">
+            <div class="container">
+                <div class="marketplace-header">
+                    <h2 class="section-title" style="margin-bottom: 0;">Fresh Produce Marketplace</h2>
+                    <div class="search-bar">
+                        <i class="fas fa-search"></i>
+                        <input type="text" placeholder="Search for fruits, vegetables, grains...">
+                    </div>
+                </div>
+
+                <div class="product-grid">
+                    <div class="product-card">
+                        <div class="product-image">
+                            <i class="fas fa-apple-alt"></i>
+                        </div>
+                        <div class="product-info">
+                            <div class="product-name">Fresh Red Apples</div>
+                            <div class="product-price">₹180/kg</div>
+                            <div class="product-location"><i class="fas fa-map-marker-alt"></i> Wayanad, Kerala</div>
+                            <div class="farmer-info">
+                                <i class="fas fa-user"></i>
+                                Raju Kumar Farm
+                                <span class="trust-badge">Verified</span>
+                            </div>
+                            <button class="btn btn-primary" style="width: 100%;" onclick="addToBasket('Fresh Red Apples', '₹180/kg', 'Raju Kumar Farm')">
+                                <i class="fas fa-shopping-cart"></i>
+                                Add to Basket
+                            </button>
+                        </div>
+                    </div>
+
+                    <div class="product-card">
+                        <div class="product-image">
+                            <i class="fas fa-carrot"></i>
+                        </div>
+                        <div class="product-info">
+                            <div class="product-name">Organic Carrots</div>
+                            <div class="product-price">₹120/kg</div>
+                            <div class="product-location"><i class="fas fa-map-marker-alt"></i> Kannur, Kerala</div>
+                            <div class="farmer-info">
+                                <i class="fas fa-user"></i>
+                                Green Valley Organics
+                                <span class="trust-badge">Organic</span>
+                            </div>
+                            <button class="btn btn-primary" style="width: 100%;" onclick="addToBasket('Organic Carrots', '₹120/kg', 'Green Valley Organics')">
+                                <i class="fas fa-shopping-cart"></i>
+                                Add to Basket
+                            </button>
+                        </div>
+                    </div>
+
+                    <div class="product-card">
+                        <div class="product-image">
+                            <i class="fas fa-pepper-hot"></i>
+                        </div>
+                        <div class="product-info">
+                            <div class="product-name">Fresh Green Chili</div>
+                            <div class="product-price">₹80/kg</div>
+                            <div class="product-location"><i class="fas fa-map-marker-alt"></i> Tellicherry, Kerala</div>
+                            <div class="farmer-info">
+                                <i class="fas fa-user"></i>
+                                Spice Coast Farm
+                                <span class="trust-badge">Local</span>
+                            </div>
+                            <button class="btn btn-primary" style="width: 100%;" onclick="addToBasket('Fresh Green Chili', '₹80/kg', 'Spice Coast Farm')">
+                                <i class="fas fa-shopping-cart"></i>
+                                Add to Basket
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Sell Page -->
+        <section id="sell" class="page-section">
+            <div class="container">
+                <h2 class="section-title">List Your Produce</h2>
+                <div class="form-container">
+                    <form onsubmit="handleSellForm(event)">
+                        <div class="form-group">
+                            <label for="crop-name">Crop Name</label>
+                            <input type="text" id="crop-name" placeholder="e.g., Organic Tomatoes" required>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="description">Description</label>
+                            <textarea id="description" placeholder="Describe your produce, farming methods, freshness, etc."></textarea>
+                        </div>
+
+                        <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 1rem;">
+                            <div class="form-group">
+                                <label for="quantity">Quantity Available (kg)</label>
+                                <input type="number" id="quantity" placeholder="100" min="1" required>
+                            </div>
+
+                            <div class="form-group">
+                                <label for="price">Price per kg (₹)</label>
+                                <input type="number" id="price" placeholder="150" min="1" required>
+                            </div>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="location">Farm Location</label>
+                            <input type="text" id="location" placeholder="e.g., Wayanad, Kerala" required>
+                        </div>
+
+                        <button type="submit" class="btn btn-primary" style="width: 100%;">
+                            <i class="fas fa-plus-circle"></i>
+                            List My Produce
+                        </button>
+                    </form>
+                </div>
+            </div>
+        </section>
+
+        <!-- Request Page -->
+        <section id="request" class="page-section">
+            <div class="container">
+                <h2 class="section-title">Request Specific Produce</h2>
+                <div class="form-container">
+                    <form onsubmit="handleRequestForm(event)">
+                        <div class="form-group">
+                            <label for="request-title">What are you looking for?</label>
+                            <input type="text" id="request-title" placeholder="e.g., Organic Basmati Rice" required>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="request-description">Detailed Requirements</label>
+                            <textarea id="request-description" placeholder="Specify quality requirements, preferred farming methods, etc." required></textarea>
+                        </div>
+
+                        <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 1rem;">
+                            <div class="form-group">
+                                <label for="request-quantity">Quantity Needed (kg)</label>
+                                <input type="number" id="request-quantity" placeholder="500" min="1" required>
+                            </div>
+
+                            <div class="form-group">
+                                <label for="budget">Budget per kg (₹)</label>
+                                <input type="number" id="budget" placeholder="120" min="1" required>
+                            </div>
+                        </div>
+
+                        <button type="submit" class="btn btn-primary" style="width: 100%;">
+                            <i class="fas fa-paper-plane"></i>
+                            Submit Request
+                        </button>
+                    </form>
+                </div>
+            </div>
+        </section>
+
+        <!-- Community Page -->
+        <section id="community" class="page-section">
+            <div class="container">
+                <h2 class="section-title">Your Community</h2>
+                <div id="current-community">
+                    <!-- Community info will be populated here -->
+                </div>
+                <div id="community-members" class="community-members">
+                    <!-- Community members will be listed here -->
+                </div>
+            </div>
+        </section>
+
+        <!-- Basket Page -->
+        <section id="basket" class="page-section">
+            <div class="container">
+                <h2 class="section-title">Your Basket</h2>
+                <div id="basket-container">
+                    <!-- Basket items will be populated here -->
+                </div>
+                <div id="basket-summary" class="basket-summary" style="display: none;">
+                    <h3 style="color: var(--primary-green); margin-bottom: 1rem;">Order Summary</h3>
+                    <div style="display: flex; justify-content: space-between; margin-bottom: 0.5rem;">
+                        <span>Subtotal:</span>
+                        <span id="subtotal">₹0</span>
+                    </div>
+                    <div style="display: flex; justify-content: space-between; margin-bottom: 0.5rem;">
+                        <span>Delivery:</span>
+                        <span>₹25</span>
+                    </div>
+                    <hr style="margin: 1rem 0; border: none; border-top: 2px solid var(--accent-green);">
+                    <div style="display: flex; justify-content: space-between; font-weight: 700; font-size: 1.2rem; margin-bottom: 2rem;">
+                        <span>Total:</span>
+                        <span id="total">₹25</span>
+                    </div>
+                    <button class="btn btn-primary" style="width: 100%;" onclick="checkout()">
+                        <i class="fas fa-credit-card"></i>
+                        Checkout
+                    </button>
+                </div>
+            </div>
+        </section>
+
+        <!-- Profile Page -->
+        <section id="profile" class="page-section">
+            <div class="container">
+                <div class="dashboard-header">
+                    <div class="profile-avatar">
+                        <i class="fas fa-user"></i>
+                    </div>
+                    <h2 id="profile-user-name">User</h2>
+                    <p id="profile-community-info">Community Member</p>
+                </div>
+
+                <div class="dashboard-tabs">
+                    <button class="tab-btn active" onclick="showTab('orders')">My Orders</button>
+                    <button class="tab-btn" onclick="showTab('listings')">My Listings</button>
+                    <button class="tab-btn" onclick="showTab('requests')">My Requests</button>
+                </div>
+
+                <div id="orders" class="tab-content active">
+                    <h3 style="margin-bottom: 1rem; color: var(--primary-green);">Order History</h3>
+                    <div id="orders-list">
+                        <!-- Orders will be populated here -->
+                    </div>
+                </div>
+
+                <div id="listings" class="tab-content">
+                    <h3 style="margin-bottom: 1rem; color: var(--primary-green);">My Produce Listings</h3>
+                    <div id="listings-list">
+                        <!-- Listings will be populated here -->
+                    </div>
+                </div>
+
+                <div id="requests" class="tab-content">
+                    <h3 style="margin-bottom: 1rem; color: var(--primary-green);">My Requests</h3>
+                    <div id="requests-list">
+                        <!-- Requests will be populated here -->
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Success Modal -->
+    <div id="successModal" class="modal">
+        <div class="modal-content">
+            <button class="modal-close" onclick="closeModal()">&times;</button>
+            <div class="success-icon">
+                <i class="fas fa-check"></i>
+            </div>
+            <h3 id="modalTitle" style="color: var(--primary-green); margin-bottom: 1rem;">Success!</h3>
+            <p id="modalMessage" style="color: var(--text-light); margin-bottom: 2rem;">Your action was completed successfully.</p>
+            <button class="btn btn-primary" onclick="closeModal()">Continue</button>
+        </div>
+    </div>
+
+    <script>
+        // Global state
+        let currentUser = null;
+        let basketItems = [];
+        let orderHistory = [];
+        let userListings = [];
+        let userRequests = [];
+        let communityData = {
+            1001: { name: "Tellicherry", users: [] },
+            1002: { name: "Kannur", users: [] },
+            1003: { name: "Wayanad", users: [] },
+            1004: { name: "Kozhikode", users: [] }
+        };
+
+        // Login functionality
+        function handleLogin(event) {
+            event.preventDefault();
+            
+            const userId = document.getElementById('user-id').value;
+            const password = document.getElementById('password').value;
+            const communityNumber = parseInt(document.getElementById('community-number').value);
+
+            // Validate community number
+            if (!communityData[communityNumber]) {
+                showNotification('Invalid community number. Please check with your local coordinator.', 'error');
+                return;
+            }
+
+            // Simple validation (in real app, this would be server-side)
+            if (userId && password && communityNumber) {
+                currentUser = {
+                    id: userId,
+                    name: userId,
+                    community: communityNumber,
+                    communityName: communityData[communityNumber].name
+                };
+
+                // Add user to community if not already there
+                const existingUser = communityData[communityNumber].users.find(u => u.id === userId);
+                if (!existingUser) {
+                    communityData[communityNumber].users.push(currentUser);
+                }
+
+                showNotification(`Welcome to AgriLink, ${currentUser.name}! Connected to ${currentUser.communityName} community.`, 'success');
+                
+                // Update UI
+                document.getElementById('user-name').textContent = currentUser.name;
+                document.getElementById('profile-user-name').textContent = currentUser.name;
+                document.getElementById('profile-community-info').textContent = `${currentUser.communityName} Community • Member since ${new Date().toLocaleDateString()}`;
+                
+                // Show main content and navbar
+                document.getElementById('login').style.display = 'none';
+                document.querySelector('.navbar').style.display = 'block';
+                document.querySelector('.main-content').style.display = 'block';
+                
+                // Show home page
+                showPage('home');
+                updateCommunityDisplay();
+            } else {
+                showNotification('Please fill in all fields correctly.', 'error');
+            }
+        }
+
+        function logout() {
+            if (confirm('Are you sure you want to logout?')) {
+                currentUser = null;
+                basketItems = [];
+                orderHistory = [];
+                userListings = [];
+                userRequests = [];
+                updateBasketCount();
+                
+                // Hide main content and navbar
+                document.querySelector('.navbar').style.display = 'none';
+                document.querySelector('.main-content').style.display = 'none';
+                document.getElementById('login').style.display = 'flex';
+                
+                // Reset form
+                document.getElementById('user-id').value = '';
+                document.getElementById('password').value = '';
+                document.getElementById('community-number').value = '';
+                
+                showNotification('Logged out successfully. Thank you for using AgriLink!', 'success');
+            }
+        }
+
+        function showRegistration() {
+            showNotification('Registration feature coming soon! Contact your local coordinator for account setup.', 'info');
+        }
+
+        // Basket functionality
+        function addToBasket(productName, price, farmer) {
+            if (!currentUser) {
+                showNotification('Please login first to add items to basket.', 'error');
+                return;
+            }
+
+            const priceNum = parseInt(price.replace(/[₹/kg]/g, ''));
+            const existingItem = basketItems.find(item => item.name === productName);
+            
+            if (existingItem) {
+                existingItem.quantity += 1;
+                existingItem.total = existingItem.quantity * existingItem.price;
+            } else {
+                basketItems.push({
+                    name: productName,
+                    price: priceNum,
+                    farmer: farmer,
+                    quantity: 1,
+                    total: priceNum
+                });
+            }
+
+            updateBasketCount();
+            updateBasketDisplay();
+            showNotification(`${productName} added to basket!`, 'success');
+        }
+
+        function removeFromBasket(productName) {
+            basketItems = basketItems.filter(item => item.name !== productName);
+            updateBasketCount();
+            updateBasketDisplay();
+            showNotification('Item removed from basket.', 'info');
+        }
+
+        function updateBasketCount() {
+            const count = basketItems.reduce((total, item) => total + item.quantity, 0);
+            const basketCountElement = document.getElementById('basket-count');
+            if (basketCountElement) {
+                basketCountElement.textContent = count;
+            }
+        }
+
+        function updateBasketDisplay() {
+            const basketContainer = document.getElementById('basket-container');
+            const basketSummary = document.getElementById('basket-summary');
+            
+            if (!basketContainer) return;
+
+            if (basketItems.length === 0) {
+                basketContainer.innerHTML = `
+                    <div style="text-align: center; padding: 3rem; color: var(--text-light);">
+                        <i class="fas fa-shopping-basket" style="font-size: 3rem; margin-bottom: 1rem; opacity: 0.5;"></i>
+                        <h3>Your basket is empty</h3>
+                        <p>Add some fresh produce from our marketplace!</p>
+                        <button class="btn btn-primary" onclick="showPage('marketplace')" style="margin-top: 1rem;">
+                            <i class="fas fa-store"></i>
+                            Browse Marketplace
+                        </button>
+                    </div>
+                `;
+                basketSummary.style.display = 'none';
+            } else {
+                let basketHTML = '<div style="display: grid; gap: 1rem;">';
+                let subtotal = 0;
+
+                basketItems.forEach(item => {
+                    subtotal += item.total;
+                    basketHTML += `
+                        <div style="background: var(--warm-white); padding: 1.5rem; border-radius: var(--border-radius); box-shadow: var(--shadow);">
+                            <div style="display: flex; justify-content: space-between; align-items: start; margin-bottom: 1rem; flex-wrap: wrap; gap: 1rem;">
+                                <div>
+                                    <h4 style="color: var(--primary-green); margin-bottom: 0.5rem;">${item.name}</h4>
+                                    <p style="color: var(--text-light); margin-bottom: 0.5rem;">₹${item.price}/kg • From: ${item.farmer}</p>
+                                    <p style="color: var(--text-light); font-size: 0.9rem;">Quantity: ${item.quantity}kg • Total: ₹${item.total}</p>
+                                </div>
+                                <button class="btn" onclick="removeFromBasket('${item.name}')" style="background: var(--golden-yellow); color: var(--warm-white); padding: 0.5rem 1rem; font-size: 0.9rem;">
+                                    <i class="fas fa-trash"></i>
+                                    Remove
+                                </button>
+                            </div>
+                        </div>
+                    `;
+                });
+
+                basketHTML += '</div>';
+                basketContainer.innerHTML = basketHTML;
+
+                // Update summary
+                document.getElementById('subtotal').textContent = `₹${subtotal}`;
+                document.getElementById('total').textContent = `₹${subtotal + 25}`;
+                basketSummary.style.display = 'block';
+            }
+        }
+
+        function checkout() {
+            if (basketItems.length === 0) {
+                showNotification('Your basket is empty!', 'error');
+                return;
+            }
+
+            // Create order
+            const orderId = 'AG' + Date.now().toString().slice(-6);
+            const order = {
+                id: orderId,
+                items: [...basketItems],
+                subtotal: basketItems.reduce((total, item) => total + item.total, 0),
+                delivery: 25,
+                total: basketItems.reduce((total, item) => total + item.total, 0) + 25,
+                date: new Date().toLocaleDateString(),
+                status: 'Ordered',
+                customer: currentUser.name
+            };
+
+            orderHistory.push(order);
+            basketItems = [];
+            updateBasketCount();
+            updateBasketDisplay();
+            updateOrdersDisplay();
+
+            showModal('Order Placed Successfully!', `Your order #${orderId} has been placed. The farmers have been notified and will prepare your fresh produce for delivery.`);
+        }
+
+        function updateOrdersDisplay() {
+            const ordersList = document.getElementById('orders-list');
+            if (!ordersList) return;
+
+            if (orderHistory.length === 0) {
+                ordersList.innerHTML = `
+                    <div style="text-align: center; padding: 2rem; color: var(--text-light);">
+                        <i class="fas fa-clipboard-list" style="font-size: 2rem; margin-bottom: 1rem; opacity: 0.5;"></i>
+                        <p>No orders yet. Start shopping to see your orders here!</p>
+                        <button class="btn btn-secondary" onclick="showPage('marketplace')" style="margin-top: 1rem;">
+                            <i class="fas fa-shopping-basket"></i>
+                            Browse Marketplace
+                        </button>
+                    </div>
+                `;
+            } else {
+                let ordersHTML = '<div style="display: grid; gap: 1rem;">';
+                
+                orderHistory.forEach(order => {
+                    ordersHTML += `
+                        <div style="background: var(--warm-white); padding: 1.5rem; border-radius: var(--border-radius); box-shadow: var(--shadow);">
+                            <div style="display: flex; justify-content: space-between; align-items: start; margin-bottom: 1rem; flex-wrap: wrap; gap: 1rem;">
+                                <div>
+                                    <h4 style="color: var(--primary-green); margin-bottom: 0.5rem;">Order #${order.id}</h4>
+                                    <p style="color: var(--text-light); margin-bottom: 0.5rem;">${order.items.length} items • ₹${order.total}</p>
+                                    <p style="color: var(--text-light); font-size: 0.9rem;">Ordered on: ${order.date}</p>
+                                </div>
+                                <span style="background: var(--secondary-green); color: var(--warm-white); padding: 0.3rem 0.8rem; border-radius: 20px; font-size: 0.8rem;">${order.status}</span>
+                            </div>
+                            <div style="display: flex; gap: 0.5rem; flex-wrap: wrap;">
+                                <button class="btn btn-secondary" style="padding: 0.5rem 1rem; font-size: 0.9rem;" onclick="viewOrderDetails('${order.id}')">View Details</button>
+                                <button class="btn" style="background: var(--golden-yellow); color: var(--warm-white); padding: 0.5rem 1rem; font-size: 0.9rem;" onclick="downloadInvoice('${order.id}')">Download Invoice</button>
+                            </div>
+                        </div>
+                    `;
+                });
+
+                ordersHTML += '</div>';
+                ordersList.innerHTML = ordersHTML;
+            }
+        }
+
+        function updateListingsDisplay() {
+            const listingsList = document.getElementById('listings-list');
+            if (!listingsList) return;
+
+            if (userListings.length === 0) {
+                listingsList.innerHTML = `
+                    <div style="text-align: center; padding: 2rem; color: var(--text-light);">
+                        <i class="fas fa-store" style="font-size: 2rem; margin-bottom: 1rem; opacity: 0.5;"></i>
+                        <p>No listings yet. Start selling your produce!</p>
+                        <button class="btn btn-secondary" onclick="showPage('sell')" style="margin-top: 1rem;">
+                            <i class="fas fa-plus-circle"></i>
+                            Add Listing
+                        </button>
+                    </div>
+                `;
+            } else {
+                let listingsHTML = '<div style="display: grid; gap: 1rem;">';
+                
+                userListings.forEach((listing, index) => {
+                    listingsHTML += `
+                        <div style="background: var(--warm-white); padding: 1.5rem; border-radius: var(--border-radius); box-shadow: var(--shadow);">
+                            <div style="display: flex; justify-content: space-between; align-items: start; margin-bottom: 1rem; flex-wrap: wrap; gap: 1rem;">
+                                <div>
+                                    <h4 style="color: var(--primary-green); margin-bottom: 0.5rem;">${listing.name}</h4>
+                                    <p style="color: var(--text-light); margin-bottom: 0.5rem;">₹${listing.price}/kg • ${listing.quantity}kg available</p>
+                                    <p style="color: var(--text-light); font-size: 0.9rem;">${listing.location} • Listed on: ${listing.date}</p>
+                                </div>
+                                <span style="background: var(--secondary-green); color: var(--warm-white); padding: 0.3rem 0.8rem; border-radius: 20px; font-size: 0.8rem;">Active</span>
+                            </div>
+                            <div style="display: flex; gap: 0.5rem; flex-wrap: wrap;">
+                                <button class="btn btn-secondary" style="padding: 0.5rem 1rem; font-size: 0.9rem;" onclick="editListing(${index})">Edit</button>
+                                <button class="btn" style="background: var(--golden-yellow); color: var(--warm-white); padding: 0.5rem 1rem; font-size: 0.9rem;" onclick="removeListing(${index})">Remove</button>
+                            </div>
+                        </div>
+                    `;
+                });
+
+                listingsHTML += '</div>';
+                listingsList.innerHTML = listingsHTML;
+            }
+        }
+
+        function updateRequestsDisplay() {
+            const requestsList = document.getElementById('requests-list');
+            if (!requestsList) return;
+
+            if (userRequests.length === 0) {
+                requestsList.innerHTML = `
+                    <div style="text-align: center; padding: 2rem; color: var(--text-light);">
+                        <i class="fas fa-paper-plane" style="font-size: 2rem; margin-bottom: 1rem; opacity: 0.5;"></i>
+                        <p>No requests yet. Start requesting specific produce!</p>
+                        <button class="btn btn-secondary" onclick="showPage('request')" style="margin-top: 1rem;">
+                            <i class="fas fa-plus-circle"></i>
+                            Make Request
+                        </button>
+                    </div>
+                `;
+            } else {
+                let requestsHTML = '<div style="display: grid; gap: 1rem;">';
+                
+                userRequests.forEach((request, index) => {
+                    requestsHTML += `
+                        <div style="background: var(--warm-white); padding: 1.5rem; border-radius: var(--border-radius); box-shadow: var(--shadow);">
+                            <div style="display: flex; justify-content: space-between; align-items: start; margin-bottom: 1rem; flex-wrap: wrap; gap: 1rem;">
+                                <div>
+                                    <h4 style="color: var(--primary-green); margin-bottom: 0.5rem;">${request.title}</h4>
+                                    <p style="color: var(--text-light); margin-bottom: 0.5rem;">₹${request.budget}/kg • ${request.quantity}kg needed</p>
+                                    <p style="color: var(--text-light); font-size: 0.9rem;">Requested on: ${request.date}</p>
+                                </div>
+                                <span style="background: var(--accent-green); color: var(--warm-white); padding: 0.3rem 0.8rem; border-radius: 20px; font-size: 0.8rem;">Pending</span>
+                            </div>
+                            <div style="display: flex; gap: 0.5rem; flex-wrap: wrap;">
+                                <button class="btn btn-secondary" style="padding: 0.5rem 1rem; font-size: 0.9rem;" onclick="viewRequestDetails(${index})">View Details</button>
+                                <button class="btn" style="background: var(--golden-yellow); color: var(--warm-white); padding: 0.5rem 1rem; font-size: 0.9rem;" onclick="cancelRequest(${index})">Cancel</button>
+                            </div>
+                        </div>
+                    `;
+                });
+
+                requestsHTML += '</div>';
+                requestsList.innerHTML = requestsHTML;
+            }
+        }
+
+        function updateCommunityDisplay() {
+            const currentCommunity = document.getElementById('current-community');
+            const communityMembers = document.getElementById('community-members');
+            
+            if (!currentUser || !currentCommunity) return;
+
+            const community = communityData[currentUser.community];
+            
+            currentCommunity.innerHTML = `
+                <div style="background: var(--cream); padding: 2rem; border-radius: var(--border-radius); margin-bottom: 2rem; text-align: center;">
+                    <div class="community-icon">
+                        <i class="fas fa-users"></i>
+                    </div>
+                    <h3 style="color: var(--primary-green); margin-bottom: 0.5rem;">${community.name} Community</h3>
+                    <p style="color: var(--text-light);">Community #${currentUser.community} • ${community.users.length} members</p>
+                </div>
+            `;
+
+            let membersHTML = '<h3 style="color: var(--primary-green); margin-bottom: 1rem;">Community Members</h3>';
+            
+            if (community.users.length === 0) {
+                membersHTML += `
+                    <div style="text-align: center; padding: 2rem; color: var(--text-light);">
+                        <p>No other members in this community yet.</p>
+                    </div>
+                `;
+            } else {
+                community.users.forEach(user => {
+                    membersHTML += `
+                        <div class="member-card">
+                            <div class="member-avatar">
+                                <i class="fas fa-user"></i>
+                            </div>
+                            <div>
+                                <h4 style="color: var(--primary-green); margin-bottom: 0.2rem;">${user.name}</h4>
+                                <p style="color: var(--text-light); font-size: 0.9rem;">${user.id === currentUser.id ? 'You' : 'Community Member'}</p>
+                            </div>
+                        </div>
+                    `;
+                });
+            }
+
+            communityMembers.innerHTML = membersHTML;
+        }
+
+        function viewOrderDetails(orderId) {
+            const order = orderHistory.find(o => o.id === orderId);
+            if (order) {
+                let itemsList = order.items.map(item => `${item.name} (${item.quantity}kg) - ₹${item.total}`).join('\n');
+                showModal(`Order #${orderId} Details`, `Items:\n${itemsList}\n\nSubtotal: ₹${order.subtotal}\nDelivery: ₹${order.delivery}\nTotal: ₹${order.total}\n\nStatus: ${order.status}`);
+            }
+        }
+
+        function downloadInvoice(orderId) {
+            showNotification(`Invoice for order #${orderId} downloaded successfully!`, 'success');
+        }
+
+        function editListing(index) {
+            showNotification('Edit listing feature coming soon!', 'info');
+        }
+
+        function removeListing(index) {
+            if (confirm('Are you sure you want to remove this listing?')) {
+                userListings.splice(index, 1);
+                updateListingsDisplay();
+                showNotification('Listing removed successfully.', 'success');
+            }
+        }
+
+        function viewRequestDetails(index) {
+            const request = userRequests[index];
+            showModal(`Request Details`, `${request.title}\n\nDescription: ${request.description}\nQuantity: ${request.quantity}kg\nBudget: ₹${request.budget}/kg\nRequested on: ${request.date}`);
+        }
+
+        function cancelRequest(index) {
+            if (confirm('Are you sure you want to cancel this request?')) {
+                userRequests.splice(index, 1);
+                updateRequestsDisplay();
+                showNotification('Request cancelled successfully.', 'success');
+            }
+        }
+
+        // Page navigation
+        function showPage(pageId) {
+            if (!currentUser && pageId !== 'login') {
+                showNotification('Please login first to access this page.', 'error');
+                return;
+            }
+
+            const pages = document.querySelectorAll('.page-section');
+            pages.forEach(page => page.classList.remove('active'));
+            
+            const targetPage = document.getElementById(pageId);
+            if (targetPage) {
+                targetPage.classList.add('active');
+            }
+
+            // Update displays based on page
+            if (pageId === 'basket') {
+                updateBasketDisplay();
+            } else if (pageId === 'profile') {
+                updateOrdersDisplay();
+                updateListingsDisplay();
+                updateRequestsDisplay();
+            } else if (pageId === 'community') {
+                updateCommunityDisplay();
+            }
+            
+            window.scrollTo(0, 0);
+        }
+
+        // Tab navigation for profile page
+        function showTab(tabId) {
+            const tabs = document.querySelectorAll('.tab-content');
+            tabs.forEach(tab => tab.classList.remove('active'));
+            
+            const targetTab = document.getElementById(tabId);
+            if (targetTab) {
+                targetTab.classList.add('active');
+            }
+            
+            const buttons = document.querySelectorAll('.tab-btn');
+            buttons.forEach(btn => btn.classList.remove('active'));
+            
+            if (window.event && window.event.target) {
+                window.event.target.classList.add('active');
+            }
+
+            // Update displays when showing specific tabs
+            if (tabId === 'orders') {
+                updateOrdersDisplay();
+            } else if (tabId === 'listings') {
+                updateListingsDisplay();
+            } else if (tabId === 'requests') {
+                updateRequestsDisplay();
+            }
+        }
+
+        // Form submissions
+        function handleSellForm(event) {
+            event.preventDefault();
+            if (!currentUser) {
+                showNotification('Please login first to sell produce.', 'error');
+                return;
+            }
+
+            const cropName = document.getElementById('crop-name').value;
+            const description = document.getElementById('description').value;
+            const quantity = document.getElementById('quantity').value;
+            const price = document.getElementById('price').value;
+            const location = document.getElementById('location').value;
+
+            const listing = {
+                name: cropName,
+                description: description,
+                quantity: parseInt(quantity),
+                price: parseInt(price),
+                location: location,
+                date: new Date().toLocaleDateString(),
+                farmer: currentUser.name
+            };
+
+            userListings.push(listing);
+            
+            // Reset form
+            event.target.reset();
+            
+            showModal('Produce Listed Successfully!', 'Your produce has been added to the marketplace. Customers can now discover and purchase your fresh crops.');
+        }
+
+        function handleRequestForm(event) {
+            event.preventDefault();
+            if (!currentUser) {
+                showNotification('Please login first to make requests.', 'error');
+                return;
+            }
+
+            const title = document.getElementById('request-title').value;
+            const description = document.getElementById('request-description').value;
+            const quantity = document.getElementById('request-quantity').value;
+            const budget = document.getElementById('budget').value;
+
+            const request = {
+                title: title,
+                description: description,
+                quantity: parseInt(quantity),
+                budget: parseInt(budget),
+                date: new Date().toLocaleDateString(),
+                requester: currentUser.name
+            };
+
+            userRequests.push(request);
+            
+            // Reset form
+            event.target.reset();
+            
+            showModal('Request Submitted!', 'We\'ve notified nearby farmers about your requirements. You\'ll receive responses within 24 hours.');
+        }
+
+        // Modal functions
+        function showModal(title, message = '') {
+            const modal = document.getElementById('successModal');
+            const modalTitle = document.getElementById('modalTitle');
+            const modalMessage = document.getElementById('modalMessage');
+            
+            if (modal && modalTitle && modalMessage) {
+                modalTitle.textContent = title;
+                modalMessage.textContent = message;
+                modal.classList.add('active');
+            }
+        }
+
+        function closeModal() {
+            const modal = document.getElementById('successModal');
+            if (modal) {
+                modal.classList.remove('active');
+            }
+        }
+
+        function showNotification(message, type = 'success') {
+            const notification = document.createElement('div');
+            const bgColor = type === 'success' ? 'var(--secondary-green)' : 
+                           type === 'error' ? '#e74c3c' : 
+                           type === 'info' ? 'var(--accent-green)' : 'var(--golden-yellow)';
+            
+            notification.style.cssText = `
+                position: fixed;
+                top: 100px;
+                right: 20px;
+                background: ${bgColor};
+                color: var(--warm-white);
+                padding: 1rem 2rem;
+                border-radius: var(--border-radius);
+                box-shadow: var(--shadow-hover);
+                z-index: 3000;
+                transform: translateX(400px);
+                transition: transform 0.3s ease;
+                max-width: 300px;
+            `;
+            notification.textContent = message;
+            document.body.appendChild(notification);
+            
+            setTimeout(() => {
+                notification.style.transform = 'translateX(0)';
+            }, 100);
+            
+            setTimeout(() => {
+                notification.style.transform = 'translateX(400px)';
+                setTimeout(() => {
+                    if (document.body.contains(notification)) {
+                        document.body.removeChild(notification);
+                    }
+                }, 300);
+            }, 4000);
+        }
+
+        // Initialize page
+        document.addEventListener('DOMContentLoaded', function() {
+            // Hide navbar and main content initially until login
+            document.querySelector('.navbar').style.display = 'none';
+            document.querySelector('.main-content').style.display = 'none';
+            
+            // Set up modal click outside to close
+            const successModal = document.getElementById('successModal');
+            if (successModal) {
+                successModal.addEventListener('click', function(e) {
+                    if (e.target === this) {
+                        closeModal();
+                    }
+                });
+            }
+
+            // Search functionality
+            const searchInput = document.querySelector('.search-bar input');
+            if (searchInput) {
+                searchInput.addEventListener('input', function(e) {
+                    const searchTerm = e.target.value.toLowerCase();
+                    const products = document.querySelectorAll('.product-card');
+                    
+                    products.forEach(product => {
+                        const productName = product.querySelector('.product-name');
+                        const productLocation = product.querySelector('.product-location');
+                        
+                        if (productName && productLocation) {
+                            const nameText = productName.textContent.toLowerCase();
+                            const locationText = productLocation.textContent.toLowerCase();
+                            
+                            if (nameText.includes(searchTerm) || locationText.includes(searchTerm)) {
+                                product.style.display = 'block';
+                            } else {
+                                product.style.display = searchTerm === '' ? 'block' : 'none';
+                            }
+                        }
+                    });
+                });
+            }
+
+            // Add hover effects for cards
+            document.querySelectorAll('.product-card, .community-card, .member-card').forEach(card => {
+                card.addEventListener('mouseenter', function() {
+                    this.style.transform = 'translateY(-5px)';
+                    this.style.transition = 'all 0.3s ease';
+                });
+                
+                card.addEventListener('mouseleave', function() {
+                    this.style.transform = 'translateY(0)';
+                });
+            });
+
+            // Initialize empty displays
+            updateBasketDisplay();
+            updateOrdersDisplay();
+            updateListingsDisplay();
+            updateRequestsDisplay();
+        });
+    </script>
+</body>
+</html>
